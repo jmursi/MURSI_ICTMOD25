@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Against Smishing in Kenya</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            overflow: hidden;
+            height: 100vh;
+        }
+        
+        .slides-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin: 20px;
+        }
+        
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        
+        .slide-content {
+            max-width: 1000px;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        h1, h2, h3 {
+            color: #1a2a6c;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        h2 {
+            font-size: 2.2rem;
+            border-bottom: 3px solid #fdbb2d;
+            padding-bottom: 10px;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+            color: #b21f1f;
+            margin-top: 20px;
+        }
+        
+        p {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+        
+        li {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        
+        .highlight {
+            background-color: #ffeb3b;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        
+        .stat-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 10px;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #b21f1f;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            color: #555;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #1a2a6c;
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        .quote {
+            font-style: italic;
+            border-left: 4px solid #fdbb2d;
+            padding-left: 15px;
+            margin: 20px 0;
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .nav-buttons {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            background: #1a2a6c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        
+        .nav-btn:hover {
+            background: #b21f1f;
+        }
+        
+        .slide-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 100;
+        }
+        
+        .authors {
+            font-size: 1.1rem;
+            text-align: center;
+            margin-top: 10px;
+            color: #555;
+        }
+        
+        .conference-info {
+            text-align: center;
+            margin-top: 10px;
+            color: #777;
+        }
+        
+        .two-column {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .column {
+            flex: 1;
+        }
+        
+        .author-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .author-card {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #1a2a6c;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .author-name {
+            font-weight: bold;
+            color: #1a2a6c;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .author-affiliation {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+        
+        .author-email {
+            font-size: 0.9rem;
+            color: #b21f1f;
+            word-break: break-word;
+        }
+        
+        .title-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .title-header h1 {
+            margin-bottom: 5px;
+        }
+        
+        .title-header h2 {
+            border: none;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .title-header h3 {
+            color: #555;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .two-column, .author-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .slide-content {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="slides-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-content">
+                <div class="title-header">
+                    <h1>IEEE ICTMOD 2025</h1>
+                    <h2>University of Strathclyde, Glasgow-Scotland</h2>
+                    <h3>22/10/2025</h3>
+                    
+                    <h1>AI Against Smishing in Kenya</h1>
+                    <h2>Culturally Adapted SMS Scam Detection for Digital Trust</h2>
+                </div>
+                
+                <div class="author-grid">
+                    <div class="author-card">
+                        <div>
+                            <div class="author-name">Japheth Kiplang'at Mursi, Ph.D</div>
+                            <div class="author-affiliation">Department of Science, Daystar University, Nairobi, Kenya</div>
+                        </div>
+                        <div class="author-email">jmursi@daystar.ac.ke</div>
+                    </div>
+                    
+                    <div class="author-card">
+                        <div>
+                            <div class="author-name">Salim Mwarika</div>
+                            <div class="author-affiliation">IwazoLab, Nairobi, Kenya</div>
+                        </div>
+                        <div class="author-email">sjmwatsefu@gmail.com</div>
+                    </div>
+                    
+                    <div class="author-card">
+                        <div>
+                            <div class="author-name">Hamid Nach, Ph.D.</div>
+                            <div class="author-affiliation">Applied Fintech Research Lab for Africa (AfreLA), UQAR, Québec, Canada</div>
+                        </div>
+                        <div class="author-email">hamid_nach@uqar.ca</div>
+                    </div>
+                    
+                    <div class="author-card">
+                        <div>
+                            <div class="author-name">Naomi Bukusi</div>
+                            <div class="author-affiliation">Department of Science, Daystar University, Nairobi, Kenya</div>
+                        </div>
+                        <div class="author-email">naomibukusi@gmail.com</div>
+                    </div>
+                    
+                    <div class="author-card">
+                        <div>
+                            <div class="author-name">Angel Musomba</div>
+                            <div class="author-affiliation">IwazoLab, Nairobi, Kenya</div>
+                        </div>
+                        <div class="author-email">musomba.angel@gmail.com</div>
+                    </div>
+                    
+                    <div class="author-card">
+                        <div>
+                            <div class="author-name">Wangechi Murimi</div>
+                            <div class="author-affiliation">IwazoLab, Nairobi, Kenya</div>
+                        </div>
+                        <div class="author-email">murimi@iwazolab.com</div>
+                    </div>
+                    
+                    <div class="author-card">
+                        <div>
+                            <div class="author-name">Michelle Kiboi</div>
+                            <div class="author-affiliation">IwazoLab, Nairobi, Kenya</div>
+                        </div>
+                        <div class="author-email">kiboimichelle@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2: The Kenyan Paradox -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Kenyan Paradox: A Fintech Leader Under Siege</h2>
+                <div class="two-column">
+                    <div class="column">
+                        <h3>The Success Story</h3>
+                        <ul>
+                            <li><span class="highlight">Mobile Penetration: >133%</span> – one of the highest globally</li>
+                            <li><span class="highlight">Financial Inclusion:</span> M-Pesa revolutionized payments for millions</li>
+                            <li><span class="highlight">Digital Trust:</span> SMS is the backbone of transactional communication</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>The Vulnerability</h3>
+                        <ul>
+                            <li>The very channels enabling growth are being weaponized</li>
+                            <li><span class="highlight">57% of Kenyans</span> have faced attempted SMS scams (2021 Consumer Digital Survey)</li>
+                            <li>A "successful" attack has massive potential impact due to ecosystem scale</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3: Anatomy of a Kenyan SMS Scam -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>The Anatomy of a Kenyan SMS Scam</h2>
+                <p>Scammers are not just using keywords; they are using <span class="highlight">culturally-engineered social engineering</span>.</p>
+                
+                <h3>Linguistic Exploitation</h3>
+                <ul>
+                    <li><span class="highlight">Code-Switching:</span> Blending English, Kiswahili, and Sheng to appear authentic</li>
+                    <li class="quote">"Tuma Ksh500 kwa hit number to claim your prize."</li>
+                </ul>
+                
+                <h3>Psychological Manipulation</h3>
+                <ul>
+                    <li><span class="highlight">Urgency & Fear:</span> "Pay now to avoid M-Pesa suspension."</li>
+                    <li><span class="highlight">Authority Mimicry:</span> Impersonating banks (72% of cases)</li>
+                    <li><span class="highlight">Social & Cultural Trust:</span> "God bless you, send money for urgent church donation."</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Slide 4: Why Current Defenses Are Failing -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Why Current Defenses Are Failing</h2>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">8%</div>
+                        <div class="stat-label">of scams are reported</div>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li><span class="highlight">Reactive, Not Proactive:</span> Systems like Safaricom's *333 rely on user reporting after the fact</li>
+                    <li><span class="highlight">The Reporting Gap:</span> Creates a massive intelligence blind spot</li>
+                    <li><span class="highlight">Technologically Outmatched:</span>
+                        <ul>
+                            <li>Keyword filters cannot understand context or linguistic nuance</li>
+                            <li>They fail to detect evolving tactics using cultural appeals</li>
+                        </ul>
+                    </li>
+                </ul>
+                
+                <p class="quote">We are fighting AI-powered, adaptive adversaries with manual, static tools.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Research Objective -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Our Research Objective</h2>
+                <p>To develop a <span class="highlight">proactive, culturally-intelligent, and explainable</span> AI system for SMS scam detection that:</p>
+                
+                <ol>
+                    <li><span class="highlight">Understands</span> the unique linguistic and psychological landscape of Kenyan SMS</li>
+                    <li><span class="highlight">Detects</span> scams in real-time with high accuracy</li>
+                    <li><span class="highlight">Explains</span> its decisions to build user trust and educate the public</li>
+                </ol>
+            </div>
+        </div>
+        
+        <!-- Slide 6: Methodology -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Methodology: A Three-Pillar Approach</h2>
+                <p>Our framework combines linguistic depth, machine learning power, and human-centric validation.</p>
+                
+                <div class="two-column">
+                    <div class="column">
+                        <h3>1. Linguistic Analysis</h3>
+                        <p>Decode scam tactics (urgency, authority, greed) in the Kenyan context</p>
+                        
+                        <h3>2. Machine Learning Classification</h3>
+                        <p>Train models on engineered features to distinguish scam from legitimate</p>
+                    </div>
+                    <div class="column">
+                        <h3>3. Explainable AI (XAI) & Validation</h3>
+                        <p>Use SHAP for interpretability and incorporate human feedback to ensure cultural relevance</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7: Dataset -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Building a Culturally-Relevant Dataset</h2>
+                
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-value">738</div>
+                        <div class="stat-label">SMS Messages</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">311</div>
+                        <div class="stat-label">Legitimate</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">427</div>
+                        <div class="stat-label">Scam</div>
+                    </div>
+                </div>
+                
+                <ul>
+                    <li><span class="highlight">Source:</span> Crowdsourced Kenyan SMS</li>
+                    <li><span class="highlight">Labeling:</span> Hybrid approach (keyword pre-filtering + manual validation with Label Studio)</li>
+                    <li><span class="highlight">Key Challenge:</span> Capturing the nuance of multilingual, code-switched content</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Slide 8: Feature Engineering -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Feature Engineering: Translating Language into Data</h2>
+                <p>We engineered features that capture the "DNA" of a Kenyan scam:</p>
+                
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Linguistic & Psychological</h3>
+                        <ul>
+                            <li>Urgency Triggers (<span class="highlight">urgent, now, stop</span>)</li>
+                            <li>Greed/Incentive Appeals (<span class="highlight">win, bonus, reward</span>)</li>
+                            <li>Authority Mimicry (<span class="highlight">official, verify, bank</span>)</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>Cultural & Structural</h3>
+                        <ul>
+                            <li><span class="highlight">is_kiswahili_sheng:</span> Binary feature flagging code-switching</li>
+                            <li><span class="highlight">Capitalization Patterns:</span> Count of ALL-CAPS words</li>
+                            <li>Message length, digit count, financial terms (<span class="highlight">Ksh, M-Pesa</span>)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 9: Model Performance -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Model Performance: A Strategic Choice</h2>
+                <p>We evaluated two models for their complementary strengths on the <span class="highlight">30% held-out test set</span>:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Metric</th>
+                            <th>XGBoost</th>
+                            <th>Logistic Regression</th>
+                            <th>Best For</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Accuracy</strong></td>
+                            <td><span class="highlight">83.8%</span></td>
+                            <td>78.4%</td>
+                            <td>Balanced Performance</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Scam Recall</strong></td>
+                            <td>79.1%</td>
+                            <td><span class="highlight">91.8%</span></td>
+                            <td><strong>Catching Frauds</strong></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <p class="quote">Strategic Insight: While XGBoost is more accurate overall, Logistic Regression's superior recall (91.8%) means it misses fewer scams, which is often the priority in fraud prevention.</p>
+            </div>
+        </div>
+        
+        <!-- Slide 10: SHAP Analysis -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Explaining the "Why": SHAP Analysis Reveals the Triggers</h2>
+                <p>SHAP (SHapley Additive exPlanations) identifies the most influential features:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Trigger Category</th>
+                            <th>Example Features</th>
+                            <th>SHAP Impact & Insight</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Urgency</strong></td>
+                            <td>stop, today</td>
+                            <td><span class="highlight">Highest Impact.</span> Dominant in high-risk scams. Pushes immediate action.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Social Proof</strong></td>
+                            <td>account, dear</td>
+                            <td><span class="highlight">Significant.</span> Used to mimic legitimate, institutional communication.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Greed/Incentives</strong></td>
+                            <td>win, reward</td>
+                            <td><span class="highlight">Moderate.</span> Prevalent in moderate-risk, lottery-style scams.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cultural Cues</strong></td>
+                            <td>is_kiswahili_sheng</td>
+                            <td><span class="highlight">Contextual.</span> Not a scam indicator alone, but powerful when combined with urgency/greed.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- Slide 11: Demo -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>From Model to Product: The Demo Interface</h2>
+                
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Live System</h3>
+                        <p>A Streamlit app for real-time analysis</p>
+                        
+                        <h3>User Input</h3>
+                        <p>Paste any suspicious SMS</p>
+                        
+                        <h3>Explainable Output</h3>
+                        <ul>
+                            <li><span class="highlight">Binary Classification:</span> "LIKELY SCAM - 80% CONFIDENCE"</li>
+                            <li><span class="highlight">Threat Breakdown:</span> Lists specific risk factors</li>
+                            <li><span class="highlight">Educational Value:</span> Teaches users the red flags</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <div style="background: #f5f5f5; padding: 20px; border-radius: 8px; margin-top: 20px;">
+                            <h3 style="color: #1a2a6c; margin-top: 0;">Sample Analysis</h3>
+                            <p><strong>Input:</strong> "CONGRATULATIONS YOU HAVE WON 5000. CLICK HAPA TO CLAIM"</p>
+                            <p><strong>Output:</strong> SCAM - 79% Confidence</p>
+                            <p><strong>Key Concerns:</strong></p>
+                            <ul>
+                                <li>Aggressive Formatting: 2 words in ALL CAPS</li>
+                                <li>Financial Bait: Contains "win", "claim"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 12: Contributions -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Key Contributions & Value Proposition</h2>
+                
+                <ol>
+                    <li><span class="highlight">Contextual Intelligence:</span> First ML framework specifically engineered for Kenya's multilingual SMS scams, moving beyond generic spam detection</li>
+                    <li><span class="highlight">Actionable Explainability:</span> SHAP-driven insights provide transparency for users and actionable intelligence for telecoms and regulators</li>
+                    <li><span class="highlight">Deployment-Ready Architecture:</span> Designed for scalable integration via APIs into existing USSD and mobile money platforms, enabling real-time protection</li>
+                </ol>
+            </div>
+        </div>
+        
+        <!-- Slide 13: Limitations & Future -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Limitations & Future Roadmap</h2>
+                
+                <div class="two-column">
+                    <div class="column">
+                        <h3>Limitations Acknowledged</h3>
+                        <ul>
+                            <li><span class="highlight">Dataset Size:</span> 738 messages is a strong start, but more data will improve robustness</li>
+                            <li><span class="highlight">Moderate-Risk Scams:</span> These subtle, psychologically ambiguous messages remain challenging</li>
+                            <li><span class="highlight">Technical Scope:</span> We haven't yet incorporated temporal or behavioral sender data</li>
+                        </ul>
+                    </div>
+                    <div class="column">
+                        <h3>The Way Forward</h3>
+                        <ul>
+                            <li><span class="highlight">Crowdsourcing Expansion:</span> Continuously grow the dataset to adapt to new scams</li>
+                            <li><span class="highlight">Advanced NLP:</span> Integrate transformer models (e.g., BERT) for deeper contextual understanding</li>
+                            <li><span class="highlight">Multi-Stakeholder Deployment:</span> Work with telcos to pilot a USSD-based version for feature phone users</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 14: Conclusion -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>Conclusion: Securing the Future of Digital Finance</h2>
+                
+                <ul>
+                    <li><span class="highlight">Validated Approach:</span> We have proven that a culturally-aware, explainable AI system is not just a concept but a practical and effective solution for the Kenyan market</li>
+                    <li><span class="highlight">Beyond Technology:</span> This is about <span class="highlight">preserving digital trust</span> – the foundation upon which Kenya's fintech revolution is built</li>
+                    <li><span class="highlight">A Blueprint for Others:</span> This framework is scalable and adaptable to other mobile-first, multilingual economies facing similar threats</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Slide 15: Thank You -->
+        <div class="slide">
+            <div class="slide-content">
+                <h1>Thank You!</h1>
+                <h2>Access & Questions</h2>
+                
+                <h3>Explore Our Work</h3>
+                <ul>
+                    <li><span class="highlight">Code, Data & Models:</span> https://github.com/Salimmwatsefu/NLP-Scam-Detection</li>
+                    <li><span class="highlight">Live Demo:</span> https://scam-detection-app-v1.streamlit.app</li>
+                </ul>
+                
+                <h3>We Seek Collaboration!</h3>
+                <p>(Telcos, Fintechs, Policymakers, Researchers)</p>
+                
+                <p class="conference-info" style="margin-top: 40px;">Contact: jmursi@daystar.ac.ke</p>
+                <h2 style="margin-top: 20px;">Questions?</h2>
+            </div>
+        </div>
+    </div>
+    
+    <div class="slide-indicator">Slide <span id="current-slide">1</span> of 15</div>
+    
+    <div class="nav-buttons">
+        <button class="nav-btn" id="prev-btn">Previous</button>
+        <button class="nav-btn" id="next-btn">Next</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const currentSlideIndicator = document.getElementById('current-slide');
+            
+            let currentSlide = 0;
+            
+            function showSlide(index) {
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Show the current slide
+                slides[index].classList.add('active');
+                
+                // Update slide indicator
+                currentSlideIndicator.textContent = index + 1;
+                
+                // Update button states
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = index === slides.length - 1;
+            }
+            
+            // Initialize
+            showSlide(currentSlide);
+            
+            // Event listeners
+            prevBtn.addEventListener('click', () => {
+                if (currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft' && currentSlide > 0) {
+                    currentSlide--;
+                    showSlide(currentSlide);
+                } else if (e.key === 'ArrowRight' && currentSlide < slides.length - 1) {
+                    currentSlide++;
+                    showSlide(currentSlide);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
